@@ -6,8 +6,11 @@ download: "https://github.com/wsturgiss/light-training/releases"
 author: "wsturgiss"
 author_url: "https://github.com/wsturgiss"
 category: "Health & Wellness"
+light_sdk: true
 images:
   - "A.png"
   - "B.png"
-description: "A weight training app to track sets, reps, weights, and reps at the gym."
+  - "C.png"
+  - "D.png"
+description: "Log strength and cardio workouts: sets, reps and weights, or duration, distance and pace."
 ---
