@@ -11,5 +11,6 @@ images:
   - "A.png"
   - "B.png"
   - "C.png"
+  - "D.png"
 description: "Log strength and cardio workouts: sets, reps and weights, or duration, distance and pace."
 ---
