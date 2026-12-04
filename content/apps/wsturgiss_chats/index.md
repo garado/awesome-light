@@ -9,6 +9,7 @@ category: "Communication"
 light_sdk: true
 images:
   - "A.png"
+  - "B.png"
 description: "A fork of fenleon's Chats that adds photo sending, an incoming typing indicator, and a chat-list refresh indicator."
 ---
 
