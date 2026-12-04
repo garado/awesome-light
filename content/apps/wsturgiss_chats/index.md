@@ -9,9 +9,6 @@ category: "Communication"
 light_sdk: true
 images:
   - "A.png"
-  - "B.png"
-  - "C.png"
-  - "D.png"
 description: "A fork of fenleon's Chats that adds photo sending, an incoming typing indicator, and a chat-list refresh indicator."
 ---
 
@@ -24,4 +21,3 @@ A fork of [fenleon/chats](https://awesome-light.garado.dev/apps/fenleon_chats), 
 
 ## Install notes
 - This build uses the same package name and the same LightSDK Dev signing key as fenleon's Chats, so it **installs over fenleon's Chats as an update** and keeps your sign-in. Installing a later fenleon release over it works the same way, as long as that release has a higher version code.
-- Screenshots have private conversations and photos blurred.
