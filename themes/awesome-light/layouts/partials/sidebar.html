@@ -15,6 +15,7 @@
 {{ $sdkCount := len (where $apps "Params.light_sdk" true) }}
 {{ $diyCount := sub (len $apps) $sdkCount }}
 {{ $approvedCount := len (where $apps "Params.light_approved" true) }}
+{{ $staffPickCount := len (where $apps "Params.staff_pick" true) }}
 {{ $pickCount := len (where $apps "Params.editor_pick" true) }}
 
 <aside class="sidebar" id="sidebar">
@@ -62,14 +63,17 @@
   <div class="sidebar-section sidebar-section--spaced">
     <span class="sidebar-section-label">Curated</span>
     <nav class="sidebar-categories" id="badge-bar" aria-label="Curated">
-      <button class="sidebar-cat" data-badge="">
+      <button class="sidebar-cat has-tooltip" data-badge="" data-tooltip="Show every tool, regardless of curation">
         <span class="sidebar-cat-name">All</span><span class="sidebar-cat-count">{{ len $apps }}</span>
       </button>
-      <button class="sidebar-cat sidebar-cat--active" data-badge="pick">
+      <button class="sidebar-cat sidebar-cat--active has-tooltip" data-badge="pick" data-tooltip="Selected by awesome-light maintainers">
         <span class="sidebar-cat-name">Editor's Pick</span><span class="sidebar-cat-count">{{ $pickCount }}</span>
       </button>
-      <button class="sidebar-cat" data-badge="approved">
+      <button class="sidebar-cat has-tooltip" data-badge="approved" data-tooltip="Included in the official Tool Library">
         <span class="sidebar-cat-name">Light Approved</span><span class="sidebar-cat-count">{{ $approvedCount }}</span>
+      </button>
+      <button class="sidebar-cat has-tooltip" data-badge="staffpick" data-tooltip="Selected by Light staff">
+        <span class="sidebar-cat-name">Light Staff Pick</span><span class="sidebar-cat-count">{{ $staffPickCount }}</span>
       </button>
     </nav>
   </div>

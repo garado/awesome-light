@@ -8,6 +8,7 @@ author_url: "https://github.com/zacksimpson"
 category: "Productivity"
 light_sdk: true
 light_approved: true
+staff_pick: true
 editor_pick: true
 images:
   - A.jpg

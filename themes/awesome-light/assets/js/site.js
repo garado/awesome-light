@@ -388,6 +388,7 @@
       const matchesStack = !activeStack || card.dataset.lightSdk === activeStack;
       const matchesBadge = !activeBadge ||
         (activeBadge === "approved" && card.dataset.lightApproved === "true") ||
+        (activeBadge === "staffpick" && card.dataset.staffPick === "true") ||
         (activeBadge === "pick" && card.dataset.editorPick === "true");
       const matchesQuery = !activeQuery || (card.dataset.search || "").indexOf(activeQuery) !== -1;
       const show = matchesCategory && matchesStack && matchesBadge && matchesQuery;

@@ -8,6 +8,7 @@ author_url: "https://github.com/fenleon"
 category: "Music/Audio"
 light_sdk: true
 light_approved: true
+staff_pick: true
 images:
   - library.png
   - player.png

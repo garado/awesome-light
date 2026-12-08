@@ -8,6 +8,7 @@ author_url: "https://github.com/yousefieds-star"
 category: "Reading & Reference"
 light_sdk: true
 light_approved: true
+staff_pick: true
 images:
   - "A.png"
   - "B.png"

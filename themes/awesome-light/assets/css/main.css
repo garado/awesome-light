@@ -294,7 +294,6 @@ button { font-family: inherit; touch-action: manipulation; }
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  overflow-y: auto;
 }
 
 .sidebar-cat[hidden] { display: none; }
@@ -708,6 +707,15 @@ button { font-family: inherit; touch-action: manipulation; }
   transition: opacity 0.1s;
   z-index: 20;
 }
+.sidebar-cat.has-tooltip::after {
+  top: 125%;
+  bottom: auto;
+  white-space: normal;
+  width: max-content;
+  max-width: 14rem;
+  text-align: center;
+}
+
 .has-tooltip:hover::after,
 .has-tooltip:focus-visible::after {
   opacity: 1;

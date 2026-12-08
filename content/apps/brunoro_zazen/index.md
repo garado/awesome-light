@@ -8,6 +8,7 @@ author_url: "https://github.com/brunoro"
 category: "Health & Wellness"
 light_sdk: true
 light_approved: true
+staff_pick: true
 images:
   - "A.png"
   - "B.png"
