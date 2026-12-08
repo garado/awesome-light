@@ -6,6 +6,8 @@ download: "https://github.com/gavdevs/hermes-light/releases"
 author: "gavdevs"
 author_url: "https://github.com/gavdevs"
 category: "Productivity"
+collections:
+  - homelab
 light_sdk: true
 images:
   - "A.png"

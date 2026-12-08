@@ -18,6 +18,27 @@
 {{ $staffPickCount := len (where $apps "Params.staff_pick" true) }}
 {{ $pickCount := len (where $apps "Params.editor_pick" true) }}
 
+{{/*
+  Collections: a small, hand-curated set of cross-cutting groupings.
+  Not exposed on the submission form - add `collections: [slug]` to an
+  app's frontmatter yourself to place it in one. Register the slug's
+  display name + tooltip here when you add a new one.
+*/}}
+{{ $collectionMeta := dict
+  "homelab" (dict "name" "For Homelabbers")
+  "travelers" (dict "name" "For Travelers")
+  "musicians" (dict "name" "For Musicians")
+}}
+{{ $collectionSlugs := slice }}
+{{ $collectionCounts := dict }}
+{{ range $apps }}
+  {{ range .Params.collections | default slice }}
+    {{ if not (in $collectionSlugs .) }}{{ $collectionSlugs = $collectionSlugs | append . }}{{ end }}
+    {{ $collectionCounts = merge $collectionCounts (dict . (add (index $collectionCounts . | default 0) 1)) }}
+  {{ end }}
+{{ end }}
+{{ $collectionSlugs = sort $collectionSlugs }}
+
 <aside class="sidebar" id="sidebar">
   <a class="sidebar-site-title" href="{{ "/" | relLangURL }}">{{ .Site.Title }}</a>
   {{ partial "maintainer.html" . }}
@@ -90,6 +111,24 @@
       {{ end }}
     </nav>
   </div>
+  {{ if $collectionSlugs }}
+  <div class="sidebar-section sidebar-section--spaced">
+    <span class="sidebar-section-label">Collections</span>
+    <nav class="sidebar-categories" id="collection-bar" aria-label="Collections">
+      <button class="sidebar-cat sidebar-cat--active" data-collection="">
+        <span class="sidebar-cat-name">All</span><span class="sidebar-cat-count">{{ len $apps }}</span>
+      </button>
+      {{ range $collectionSlugs }}
+      {{ $slug := . }}
+      {{ $meta := index $collectionMeta $slug }}
+      {{ $name := cond (and $meta $meta.name) $meta.name $slug }}
+      <button class="sidebar-cat" data-collection="{{ $slug }}">
+        <span class="sidebar-cat-name">{{ $name }}</span><span class="sidebar-cat-count">{{ index $collectionCounts $slug }}</span>
+      </button>
+      {{ end }}
+    </nav>
+  </div>
+  {{ end }}
   <div class="sidebar-section sidebar-section--spaced">
     <span class="sidebar-section-label">Stack</span>
     <nav class="sidebar-categories" id="stack-bar" aria-label="Stack">

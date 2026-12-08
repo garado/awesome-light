@@ -8,6 +8,8 @@ author_url: "https://github.com/dvdaltizer"
 category: "Music/Audio"
 light_sdk: true
 light_approved: true
+collections:
+  - musicians
 staff_pick: true
 images:
   - "A.png"

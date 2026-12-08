@@ -8,6 +8,8 @@ author_url: "https://github.com/tyshi00"
 category: "Utility"
 light_sdk: true
 light_approved: true
+collections:
+  - travelers
 images:
     - World clocks home screen.png
     - World clocks split screen.png

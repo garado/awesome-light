@@ -7,6 +7,8 @@ author: "Shmtty"
 author_url: "https://github.com/Shmtty"
 category: "Music/Audio"
 light_sdk: true
+collections:
+  - musicians
 images:
   - "A.png"
   - "B.png"

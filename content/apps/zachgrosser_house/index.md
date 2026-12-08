@@ -8,6 +8,8 @@ author_url: "https://github.com/zachgrosser"
 category: "Utility"
 light_sdk: true
 light_approved: true
+collections:
+  - homelab
 staff_pick: true
 images:
   - "A.png"

@@ -8,6 +8,8 @@ author_url: "https://github.com/vrlmvg"
 category: "Productivity"
 light_sdk: true
 light_approved: true
+collections:
+  - homelab
 images:
   - "A.png"
   - "B.png"

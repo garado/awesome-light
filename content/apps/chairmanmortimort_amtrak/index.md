@@ -6,6 +6,8 @@ download: "https://github.com/chairmanmortimort/Amtrak/releases"
 author: "chairmanmortimort"
 author_url: "https://github.com/chairmanmortimort"
 category: "Navigation"
+collections:
+  - travelers
 images:
   - "A.png"
   - "B.png"

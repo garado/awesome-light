@@ -6,6 +6,8 @@ download: "https://github.com/vandamd/passes/releases"
 author: "vandamd"
 author_url: "https://github.com/vandamd/"
 category: "Utility"
+collections:
+  - travelers
 editor_pick: true
 images:
   - A.png

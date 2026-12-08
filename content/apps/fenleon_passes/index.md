@@ -8,6 +8,8 @@ author_url: "https://github.com/fenleon"
 category: "Utility"
 light_sdk: true
 light_approved: true
+collections:
+  - travelers
 staff_pick: true
 images:
   - home.png

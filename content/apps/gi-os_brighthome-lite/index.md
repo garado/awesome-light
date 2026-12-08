@@ -8,6 +8,8 @@ author_url: "https://github.com/gi-os"
 category: "Utility"
 light_sdk: true
 light_approved: true
+collections:
+  - homelab
 images:
   - "A.png"
   - "B.png"

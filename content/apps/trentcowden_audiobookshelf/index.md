@@ -6,6 +6,8 @@ download: "https://github.com/trentcowden/audiobookshelf-light/releases"
 author: "trentcowden"
 author_url: "https://github.com/trentcowden"
 category: "Reading & Reference"
+collections:
+  - homelab
 light_sdk: true
 images:
   - "A.png"

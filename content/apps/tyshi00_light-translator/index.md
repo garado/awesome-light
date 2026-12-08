@@ -6,6 +6,8 @@ download: "https://github.com/tyshi00/light-translator/releases"
 author: "tyshi00"
 author_url: "https://github.com/tyshi00"
 category: "Utility"
+collections:
+  - travelers
 light_sdk: false
 images:
     - translator home screen.png

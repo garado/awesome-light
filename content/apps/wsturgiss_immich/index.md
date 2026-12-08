@@ -6,6 +6,8 @@ download: "https://github.com/wsturgiss/light-immich/releases"
 author: "wsturgiss"
 author_url: "https://github.com/wsturgiss"
 category: "Photos"
+collections:
+  - homelab
 light_sdk: true
 images:
   - "A.png"

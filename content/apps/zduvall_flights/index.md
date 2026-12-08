@@ -8,6 +8,8 @@ author_url: "https://github.com/zduvall"
 category: "Navigation"
 light_sdk: true
 light_approved: true
+collections:
+  - travelers
 images:
   - "A.png"
   - "B.png"

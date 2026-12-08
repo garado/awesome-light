@@ -6,6 +6,8 @@ download: "https://github.com/izzystst/light-tickets/releases/tag/v0.4.3"
 author: "izzystst"
 author_url: "https://github.com/izzystst"
 category: "Utility"
+collections:
+  - travelers
 light_sdk: true
 images:
   - ticket-view.png

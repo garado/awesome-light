@@ -8,6 +8,8 @@ author_url: "https://github.com/sublunarian/"
 category: "Music/Audio"
 light_sdk: true
 light_approved: true
+collections:
+  - homelab
 staff_pick: true
 images:
   - A.png

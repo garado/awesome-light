@@ -68,6 +68,7 @@
      data-light-approved="{{ if $page.Params.light_approved }}true{{ else }}false{{ end }}"
      data-staff-pick="{{ if $page.Params.staff_pick }}true{{ else }}false{{ end }}"
      data-editor-pick="{{ if $page.Params.editor_pick }}true{{ else }}false{{ end }}"
+     data-collections="{{ delimit ($page.Params.collections | default slice) "|" }}"
      data-search="{{ lower (printf "%s %s %s %s %s" $page.Title ($page.Params.author | default "") ($page.Params.category | default "") ($page.Params.description | default "") $page.Plain) }}"
      data-images="{{ delimit $images "|" }}"
      data-videos="{{ delimit $videos "|" }}"

@@ -6,6 +6,8 @@ download: "https://github.com/fenleon/chats/releases"
 author: "fenleon"
 author_url: "https://github.com/fenleon"
 category: "Communication"
+collections:
+  - homelab
 light_sdk: true
 images:
   - thread.png

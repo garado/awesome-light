@@ -8,6 +8,8 @@ author_url: "https://github.com/garado"
 category: "Utility"
 light_sdk: true
 light_approved: true
+collections:
+  - musicians
 staff_pick: true
 editor_pick: true
 images:

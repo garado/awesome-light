@@ -6,6 +6,8 @@ download: "https://github.com/wsturgiss/chats/releases"
 author: "wsturgiss"
 author_url: "https://github.com/wsturgiss"
 category: "Communication"
+collections:
+  - homelab
 light_sdk: true
 images:
   - "A.png"

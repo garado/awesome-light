@@ -7,6 +7,8 @@ author: "zacksimpson"
 author_url: "https://github.com/zacksimpson"
 category: "Communication"
 light_sdk: true
+collections:
+  - homelab
 images:
   - "A.png"
 description: "A tool for sending a photo or video from the Light Phone III in its original file quality as a temporary link. Never use MMS again."

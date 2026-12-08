@@ -314,6 +314,7 @@
   const catButtons = Array.from(document.querySelectorAll("#sidebar-categories .sidebar-cat"));
   const stackButtons = Array.from(document.querySelectorAll("#stack-bar .sidebar-cat"));
   const badgeButtons = Array.from(document.querySelectorAll("#badge-bar .sidebar-cat"));
+  const collectionButtons = Array.from(document.querySelectorAll("#collection-bar .sidebar-cat"));
   const searchInput = document.getElementById("app-search");
   const resetBtn = document.getElementById("sidebar-reset");
   const countEl = document.getElementById("sidebar-count");
@@ -379,6 +380,7 @@
   let activeCategory = "";
   let activeStack = "";
   let activeBadge = "";
+  let activeCollection = "";
   let activeQuery = "";
 
   const applyFilters = () => {
@@ -390,13 +392,15 @@
         (activeBadge === "approved" && card.dataset.lightApproved === "true") ||
         (activeBadge === "staffpick" && card.dataset.staffPick === "true") ||
         (activeBadge === "pick" && card.dataset.editorPick === "true");
+      const matchesCollection = !activeCollection ||
+        (card.dataset.collections || "").split("|").includes(activeCollection);
       const matchesQuery = !activeQuery || (card.dataset.search || "").indexOf(activeQuery) !== -1;
-      const show = matchesCategory && matchesStack && matchesBadge && matchesQuery;
+      const show = matchesCategory && matchesStack && matchesBadge && matchesCollection && matchesQuery;
       card.style.display = show ? "" : "none";
       if (show) visible++;
     });
     if (emptyMsg) emptyMsg.hidden = visible !== 0;
-    const hasActiveFilter = !!(activeCategory || activeStack || activeBadge || activeQuery);
+    const hasActiveFilter = !!(activeCategory || activeStack || activeBadge || activeCollection || activeQuery);
     if (countEl) countEl.textContent = `showing ${visible} of ${cards.length}`;
     if (statusEl) statusEl.classList.toggle("sidebar-status--active", hasActiveFilter);
   };
@@ -422,12 +426,13 @@
 
   const selectCategory = createFilterGroup(catButtons, "category", (v) => { activeCategory = v; });
   const selectStack = createFilterGroup(stackButtons, "stack", (v) => { activeStack = v; });
+  const selectCollection = createFilterGroup(collectionButtons, "collection", (v) => { activeCollection = v; });
   const badgeKey = "awesome-light-badge";
   const selectBadge = createFilterGroup(badgeButtons, "badge", (v) => {
     activeBadge = v;
     localStorage.setItem(badgeKey, v);
   });
-  const filterSelectors = { category: selectCategory, stack: selectStack, badge: selectBadge };
+  const filterSelectors = { category: selectCategory, stack: selectStack, badge: selectBadge, collection: selectCollection };
 
   const savedBadge = localStorage.getItem(badgeKey);
   selectBadge(savedBadge === null ? "pick" : savedBadge);
@@ -463,6 +468,7 @@
       selectCategory("");
       selectStack("");
       selectBadge("");
+      selectCollection("");
       if (searchInput) searchInput.value = "";
       activeQuery = "";
       if (searchClear) searchClear.hidden = true;
