@@ -6,6 +6,8 @@ download: "https://github.com/garado/metronome/releases"
 author: "garado"
 author_url: "https://github.com/garado"
 category: "Utility"
+light_sdk: true
+light_approved: true
 editor_pick: true
 images:
   - A.png

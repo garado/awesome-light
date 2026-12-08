@@ -6,7 +6,8 @@ download: "https://github.com/gi-os/BrightSports/releases"
 author: "gi-os"
 author_url: "https://github.com/gi-os"
 category: "Utility"
-light_sdk: false
+light_sdk: true
+light_approved: true
 images:
   - A.png
   - B.png

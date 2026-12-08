@@ -7,6 +7,7 @@ author: "gi-os"
 author_url: "https://github.com/gi-os"
 category: "Entertainment"
 light_sdk: true
+light_approved: true
 images:
   - A.png
 description: "Klondike solitaire for the Light Phone III, with a one-bit deck that carries suit color as shape."

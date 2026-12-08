@@ -7,6 +7,7 @@ author: "fenleon"
 author_url: "https://github.com/fenleon"
 category: "Utility"
 light_sdk: true
+light_approved: true
 images:
   - home.png
   - barcode-stacked.png

@@ -6,6 +6,8 @@ download: "https://github.com/jabberbox/pokey/releases"
 author: "jabberbox"
 author_url: "https://github.com/jabberbox"
 category: "Health & Wellness"
+light_sdk: true
+light_approved: true
 images:
     - A.png
     - B.png

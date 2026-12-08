@@ -7,6 +7,7 @@ author: "mrrobashcroft"
 author_url: "https://github.com/mrrobashcroft"
 category: "Music/Audio"
 light_sdk: true
+light_approved: true
 images:
   - Home 01 Playing [favourited].png
   - Snapshots of Radio Tool.png

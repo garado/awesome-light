@@ -7,6 +7,7 @@ author: "barry7007"
 author_url: "https://github.com/barry7007"
 category: "Navigation"
 light_sdk: true
+light_approved: true
 images:
   - A.png
   - B.png

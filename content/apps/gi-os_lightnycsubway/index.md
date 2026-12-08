@@ -7,6 +7,7 @@ author: "gi-os"
 author_url: "https://github.com/gi-os"
 category: "Navigation"
 light_sdk: true
+light_approved: true
 images:
   - A.png
   - B.png

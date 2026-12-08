@@ -6,6 +6,8 @@ download: "https://github.com/zacksimpson/nourish-tool/releases"
 author: "zacksimpson"
 author_url: "https://github.com/zacksimpson/"
 category: "Health & Wellness"
+light_sdk: true
+light_approved: true
 editor_pick: true
 images:
   - A.jpg

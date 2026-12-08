@@ -6,6 +6,8 @@ download: "https://github.com/vandamd/nts-radio/releases"
 author: "vandamd"
 author_url: "https://github.com/vandamd/"
 category: "Music/Audio"
+light_sdk: true
+light_approved: true
 editor_pick: true
 images:
   - A.png

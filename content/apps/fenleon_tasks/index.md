@@ -7,6 +7,7 @@ author: "fenleon"
 author_url: "https://github.com/fenleon"
 category: "Productivity"
 light_sdk: true
+light_approved: true
 images:
   - home-all.png
   - planned.png
