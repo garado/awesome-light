@@ -87,8 +87,8 @@
   </div>
   <div class="app-card-info">
     <div class="app-card-title-row">
-      {{ if $page.Params.light_approved }}<span class="app-card-star app-card-star--filled" title="Light Approved">&#9733;</span>
-      {{ else if $page.Params.editor_pick }}<span class="app-card-star app-card-star--hollow" title="Editor's Pick">&#9734;</span>{{ end }}
+      {{ if $page.Params.light_approved }}<span class="app-card-star app-card-star--filled has-tooltip" tabindex="0" aria-label="Light Approved" data-tooltip="Light Approved">&#9733;</span>
+      {{ else if $page.Params.editor_pick }}<span class="app-card-star app-card-star--hollow has-tooltip" tabindex="0" aria-label="Editor's Pick" data-tooltip="Editor's Pick">&#9734;</span>{{ end }}
       <span class="app-card-title">{{ $page.Title }}</span>
       {{ with $page.Params.author }}<span class="app-card-author">{{ . }}</span>{{ end }}
     </div>
