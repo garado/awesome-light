@@ -15,5 +15,3 @@ images:
   - "C.png"
 description: "Twelve sounds made on the phone, from pink noise to ocean waves to a crackling campfire. Layer two, set a sleep timer, and the sound fades out as you drift off. Nothing is a recording, and nothing leaves your phone."
 ---
-
-We enjoy the diverse selection of types of white noise patterns; thunderstorm, waves and train are really nice.

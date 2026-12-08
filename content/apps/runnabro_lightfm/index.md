@@ -15,5 +15,3 @@ images:
   - "C.webp"
 description: "An FM radio player designed to honor the LightOS design system. Like traditional FM radios, you can only listen to local stations (user set locations), and have the option to save favorite stations to memory slots."
 ---
-
-This is a really fun radio tool! Reminds us of our first cars. Set a different location to discover local radio stations all over.

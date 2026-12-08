@@ -14,5 +14,3 @@ images:
   - "C.png"
 description: "Allows the tracking of life totals for magic the gathering and score points for a variety of common games."
 ---
-
-We are particular fans of the chess clock. Handy scoreboards, dice, and other specific irl game tracking. Playing games with friends is fun :)

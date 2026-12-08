@@ -13,7 +13,3 @@ images:
   - "B.png"
 description: "An audiobook player"
 ---
-
-This tool currently only supports .mp3 audiobooks.  
-
-Go to dashboard, name the book, upload the .mp3 file chapters.

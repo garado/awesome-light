@@ -15,5 +15,3 @@ images:
   - "C.png"
 description: "Memo, a voice recorder. Capture voice recordings with your Light Phone. Memo files stay local on your device, never in the cloud."
 ---
-
-Very clean interface. A really nice feature is being able to pause and continue recording to the same file. Offload files via the Dashboard.

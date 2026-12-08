@@ -15,5 +15,3 @@ images:
   - "C.png"
 description: "A pocket memo recorder. One big key records; slide to Listen to play memos back at half to twice the speed, keeping their pitch or sounding like tape. Memos stay on the phone as sound files; copy them off with the Tool Manager. Mic only."
 ---
-
-Fun interface! We enjoyed playing with the playback speed and tape settings.
