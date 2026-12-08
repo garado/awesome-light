@@ -369,6 +369,50 @@ button { font-family: inherit; touch-action: manipulation; }
 }
 
 /* ------------------------------------------------------------------ */
+/* Active filter chips                                               */
+/* ------------------------------------------------------------------ */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  position: sticky;
+  top: var(--page-pad-y);
+  z-index: 10;
+  background: var(--bg);
+  padding-bottom: 0.5rem;
+  font-size: 1rem;
+}
+.filter-chips[hidden] { display: none; }
+
+.filter-chips::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--page-pad-y));
+  bottom: 0;
+  background: var(--bg);
+  z-index: -1;
+}
+
+.filter-chips-label { color: var(--muted); padding-right: 1rem; }
+
+.filter-chip {
+  background: none;
+  border: none;
+  padding: 0 1rem 0 0;
+  color: var(--fg);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  text-transform: lowercase;
+}
+.filter-chip:hover { color: var(--muted); }
+.filter-chip-x { color: var(--muted); }
+.filter-chip:hover .filter-chip-x { color: var(--fg); }
+
+/* ------------------------------------------------------------------ */
 /* Grid                                                               */
 /* ------------------------------------------------------------------ */
 .app-grid {
@@ -556,7 +600,12 @@ button { font-family: inherit; touch-action: manipulation; }
   padding: 2rem;
   color: var(--fg);
   text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - (var(--page-pad-y) * 2));
 }
+.app-grid-empty[hidden] { display: none; }
 
 /* ------------------------------------------------------------------ */
 /* Modal                                                             */
@@ -780,12 +829,8 @@ button { font-family: inherit; touch-action: manipulation; }
   .app-grid { grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); }
 
   .app-grid-empty {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     min-height: calc(100vh - (var(--page-pad-y) * 2) - 4rem);
   }
-  .app-grid-empty[hidden] { display: none; }
 
   .modal-overlay { padding: 0; }
   .modal {

@@ -30,11 +30,11 @@
     const render = (rows) => {
       resultsEl.innerHTML = rows.length
         ? rows.map((r) =>
-            `<a class="sidebar-search-hit" href="${r.href}">` +
-            `<span class="sidebar-search-hit-title">${esc(r.title)}</span>` +
-            (r.section ? `<span class="sidebar-search-hit-sec">${esc(r.section)}</span>` : "") +
-            "</a>"
-          ).join("")
+          `<a class="sidebar-search-hit" href="${r.href}">` +
+          `<span class="sidebar-search-hit-title">${esc(r.title)}</span>` +
+          (r.section ? `<span class="sidebar-search-hit-sec">${esc(r.section)}</span>` : "") +
+          "</a>"
+        ).join("")
         : '<p class="sidebar-search-empty">No matches.</p>';
     };
 
@@ -285,7 +285,7 @@
       // the <a href="#id"> still handles nav + hash; we just copy the URL
       const url = location.origin + location.pathname + anchor.getAttribute("href");
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).catch(() => {});
+        navigator.clipboard.writeText(url).catch(() => { });
       }
       anchor.classList.add("is-copied");
       clearTimeout(anchor._copyTimer);
@@ -319,6 +319,7 @@
   const resetBtn = document.getElementById("sidebar-reset");
   const countEl = document.getElementById("sidebar-count");
   const statusEl = document.querySelector(".sidebar-status");
+  const chipsEl = document.getElementById("filter-chips");
 
   /* ---------------------------------------------------------------- */
   /* View toggle: grid / list                                          */
@@ -403,13 +404,67 @@
     const hasActiveFilter = !!(activeCategory || activeStack || activeBadge || activeCollection || activeQuery);
     if (countEl) countEl.textContent = `showing ${visible} of ${cards.length}`;
     if (statusEl) statusEl.classList.toggle("sidebar-status--active", hasActiveFilter);
+    renderChips();
   };
 
-  // Wires up a button-group filter (category, stack): clicking a button
-  // marks it active, updates state via onChange, and re-filters. Returns a
-  // `select(value)` function so other UI (e.g. the modal's category link)
-  // can trigger the same selection without simulating a click.
-  const createFilterGroup = (buttons, datasetKey, onChange) => {
+  // active-filter chips, shown above the grid
+  const activeChipLabel = (buttons, datasetKey) => {
+    const btn = buttons.find((b) => (b.dataset[datasetKey] || "") !== "" && b.classList.contains("sidebar-cat--active"));
+    if (!btn) return null;
+    const nameEl = btn.querySelector(".sidebar-cat-name");
+    return nameEl ? nameEl.textContent : null;
+  };
+
+  function renderChips() {
+    if (!chipsEl) return;
+    const chips = [];
+    const catLabel = activeChipLabel(catButtons, "category");
+    if (catLabel) chips.push({ label: catLabel, clear: () => selectCategory("") });
+    const stackLabel = activeChipLabel(stackButtons, "stack");
+    if (stackLabel) chips.push({ label: stackLabel, clear: () => selectStack("") });
+    const badgeLabel = activeChipLabel(badgeButtons, "badge");
+    if (badgeLabel) chips.push({ label: badgeLabel, clear: () => selectBadge("") });
+    const collectionLabel = activeChipLabel(collectionButtons, "collection");
+    if (collectionLabel) chips.push({ label: collectionLabel, clear: () => selectCollection("") });
+    if (activeQuery) {
+      chips.push({
+        label: `"${activeQuery}"`,
+        clear: () => {
+          if (searchInput) searchInput.value = "";
+          activeQuery = "";
+          if (searchClear) searchClear.hidden = true;
+          applyFilters();
+        },
+      });
+    }
+
+    chipsEl.hidden = chips.length === 0;
+    chipsEl.innerHTML = "";
+    if (chips.length === 0) return;
+
+    const label = document.createElement("span");
+    label.className = "filter-chips-label";
+    label.textContent = "active filters";
+    chipsEl.appendChild(label);
+
+    chips.forEach(({ label: chipLabel, clear }) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "filter-chip";
+      chip.setAttribute("aria-label", `Clear filter: ${chipLabel}`);
+      chip.append(`${chipLabel} `);
+      const xEl = document.createElement("span");
+      xEl.className = "filter-chip-x";
+      xEl.setAttribute("aria-hidden", "true");
+      xEl.textContent = "×";
+      chip.append(xEl);
+      chip.addEventListener("click", clear);
+      chipsEl.appendChild(chip);
+    });
+  }
+
+  // wire up a button-group filter (category, stack)
+  const createFilterGroup = (buttons, datasetKey, onChange, onUserClick) => {
     const select = (value) => {
       const val = value || "";
       buttons.forEach((b) => {
@@ -419,20 +474,33 @@
       applyFilters();
     };
     buttons.forEach((btn) => {
-      btn.addEventListener("click", () => select(btn.dataset[datasetKey] || ""));
+      btn.addEventListener("click", () => {
+        if (onUserClick) onUserClick();
+        select(btn.dataset[datasetKey] || "");
+      });
     });
     return select;
   };
 
-  const selectCategory = createFilterGroup(catButtons, "category", (v) => { activeCategory = v; });
-  const selectStack = createFilterGroup(stackButtons, "stack", (v) => { activeStack = v; });
-  const selectCollection = createFilterGroup(collectionButtons, "collection", (v) => { activeCollection = v; });
+  const selectCollection = createFilterGroup(collectionButtons, "collection", (v) => { activeCollection = v; }, () => clearNonCollectionFilters());
+  const clearCollection = () => selectCollection("");
+  const selectCategory = createFilterGroup(catButtons, "category", (v) => { activeCategory = v; }, clearCollection);
+  const selectStack = createFilterGroup(stackButtons, "stack", (v) => { activeStack = v; }, clearCollection);
   const badgeKey = "awesome-light-badge";
   const selectBadge = createFilterGroup(badgeButtons, "badge", (v) => {
     activeBadge = v;
     localStorage.setItem(badgeKey, v);
-  });
+  }, clearCollection);
   const filterSelectors = { category: selectCategory, stack: selectStack, badge: selectBadge, collection: selectCollection };
+
+  const clearNonCollectionFilters = () => {
+    selectCategory("");
+    selectStack("");
+    selectBadge("");
+    activeQuery = "";
+    if (searchInput) searchInput.value = "";
+    if (searchClear) searchClear.hidden = true;
+  };
 
   const savedBadge = localStorage.getItem(badgeKey);
   selectBadge(savedBadge === null ? "pick" : savedBadge);

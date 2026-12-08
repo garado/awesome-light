@@ -6,6 +6,7 @@
   {{ partial "sidebar.html" $appsSection }}
 
   <main class="content">
+    <div class="filter-chips" id="filter-chips" hidden></div>
     <div class="app-grid" id="app-grid">
       {{ range $apps }}
         {{ partial "app-card.html" . }}
