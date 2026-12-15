@@ -11,6 +11,7 @@ images:
   - A.png
   - B.png
   - C.png
+  - D.png
 description: "Name the birds you hear and the plants you photograph, and keep them in one list."
 ---
 
@@ -29,6 +30,6 @@ Photos show in colour after a one-off adb grant, and in grey without it. English
 The code is MIT. The BirdNET models are CC BY-NC-SA, non-commercial, and are not included in the
 APK.
 
-Bird photos in the screenshots, from Wikimedia Commons: chaffinch by Caroline Legg, cuckoo by Andy
+Photos in the screenshots, from Wikimedia Commons: chaffinch by Caroline Legg, cuckoo by Andy
 Morffew and great tit by Frank Vassen (CC BY 2.0); blackbird by Andreas Trepte (CC BY-SA 2.5); blue
-tit and robin by Francis C. Franklin (CC BY-SA 3.0).
+tit and robin by Francis C. Franklin (CC BY-SA 3.0); foxglove by Jörg Hempel, cropped (CC BY-SA 3.0 DE).
