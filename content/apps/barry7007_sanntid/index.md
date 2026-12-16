@@ -20,9 +20,13 @@ time"). It opens on the stop you used last. Star the stops you use and they sit 
 the chooser.
 
 It reads Entur's national APIs directly, so it covers every stop in Norway rather than one
-city: bus, tram, metro, train, coach and ferry, with realtime delays as well as a symbol
-for disruptions. No key to get, and no server of mine in the path.
+city: bus, tram, metro, train, coach and ferry, with realtime delays and platforms. No key to
+get, and no server of mine in the path.
+
+Tap a departure to see which stops it is between and how many are left to yours, and tap again
+for the whole line. A ⚠ marks a service message, which you read the same way.
 
 Norwegian by default, English in settings; stop names come from Entur and stay Norwegian
-either way. "Nær meg" (near me) sorts nearby stops by distance, and needs a one-off adb grant,
-since LightOS does not hand tools location yet.
+either way. "Nær meg" (near me) sorts nearby stops by distance and asks for location in the app.
+
+Also in Light's Tool Library.
