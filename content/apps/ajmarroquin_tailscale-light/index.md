@@ -6,6 +6,8 @@ download: "https://github.com/ajmarroquin/tailscale-light/releases"
 author: "ajmarroquin"
 author_url: "https://github.com/ajmarroquin"
 category: "Utility"
+collections:
+  - homelab
 images:
   - "A.png"
   - "B.png"
